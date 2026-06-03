@@ -1,0 +1,41 @@
+<h1><%= @movie.title %></h1>
+
+<hr>
+
+<h3>Actors</h3>
+
+<% Actor.where(movie_id: @movie.id).each do |actor| %>
+  <p><%= actor.name %></p>
+<% end %>
+
+<%= link_to "Add Actor",
+    new_actor_path(movie_id: @movie.id),
+    class: "btn btn-primary" %>
+
+<p>
+  Genre: <%= @movie.genre %>
+</p>
+
+<p>
+  Director: <%= @movie.director %>
+</p>
+
+<p>
+  Release date: <%= @movie.release_date %>
+</p>
+
+<p>
+  <strong>Description:</strong>
+  <%= @movie.description %>
+</p>
+
+<p>
+  Rating: <%= rating_badge(@movie) %>
+</p>
+
+<p>
+  Status: <%= @movie.status %>
+</p>
+
+<%= link_to "Edit", edit_movie_path(@movie) %> |
+<%= link_to "Back", movies_path %>
